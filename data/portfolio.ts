@@ -114,8 +114,8 @@ export const personalInfo: PersonalInfo = {
   email: "mdsohaghossain138643@gmail.com",
   location: "Dhaka, Bangladesh",
   phone: "+88 01640368708",
-  //resumeUrl:
-   // "https://drive.google.com/file/d/1gTgdPq5Tl0oj2bwoXY9P8vn6069wAeye/view?usp=sharing",
+  resumeUrl:
+   "https://drive.google.com/file/d/1gTgdPq5Tl0oj2bwoXY9P8vn6069wAeye/view?usp=sharing",
   cvUrl:
     "https://drive.google.com/file/d/1D2PeH4dfJcxaWRyMMJPNTwwQldTve3UH/view?usp=drive_link",
   heroBadges: [
