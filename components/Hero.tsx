@@ -18,14 +18,129 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-16 flex items-center justify-center bg-[radial-gradient(circle_at_10%_20%,#111827_0%,#0f172a_100%)] overflow-hidden text-white scroll-mt-24"
+      className="hero-reference-bg relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden text-white scroll-mt-24"
+      onMouseMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+        event.currentTarget.style.setProperty("--hero-mx", `${x}px`);
+        event.currentTarget.style.setProperty("--hero-my", `${y}px`);
+      }}
+      onMouseLeave={(event) => {
+        event.currentTarget.style.setProperty("--hero-mx", "0px");
+        event.currentTarget.style.setProperty("--hero-my", "0px");
+      }}
     >
-      {/* Background Glow Blobs */}
-      <div className="absolute -top-[10%] -left-[5%] w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-blue-600/10 rounded-full blur-[100px] animate-float-bg pointer-events-none" />
-      <div className="absolute -bottom-[10%] -right-[5%] w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-slate-800/40 rounded-full blur-[120px] animate-float-bg pointer-events-none" />
+      <div className="hero-reference-grid absolute inset-0 z-0 pointer-events-none" />
+      <div className="hero-reference-dust absolute inset-0 z-[1] pointer-events-none" />
+      <div className="hero-reference-particles absolute inset-0 z-[1] overflow-hidden pointer-events-none" aria-hidden="true">
+        <span className="hero-particle hero-particle-1" />
+        <span className="hero-particle hero-particle-2" />
+        <span className="hero-particle hero-particle-3" />
+        <span className="hero-particle hero-particle-4" />
+        <span className="hero-particle hero-particle-5" />
+        <span className="hero-particle hero-particle-6" />
+        <span className="hero-particle hero-particle-7" />
+        <span className="hero-particle hero-particle-8" />
+        <span className="hero-particle hero-particle-9" />
+        <span className="hero-particle hero-particle-10" />
+      </div>
+      <svg
+        className="hero-reference-network absolute inset-0 z-[2] h-full w-full pointer-events-none"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="refCircuit" x1="760" y1="120" x2="1400" y2="820" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#2a6fd6" stopOpacity="0.06" />
+            <stop offset=".5" stopColor="#2772dc" stopOpacity="0.25" />
+            <stop offset="1" stopColor="#4aa2ff" stopOpacity="0.06" />
+          </linearGradient>
+          <linearGradient id="refLine" x1="720" y1="450" x2="1440" y2="450" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#5fa9ff" stopOpacity=".05" />
+            <stop offset=".55" stopColor="#67b3ff" stopOpacity=".22" />
+            <stop offset="1" stopColor="#67b3ff" stopOpacity=".04" />
+          </linearGradient>
+          <filter id="refGlow" x="-150%" y="-150%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="3.2" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
 
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:40px_40px] pointer-events-none z-0" />
+        <g className="ref-left-circuit" fill="none" stroke="#4387d3" strokeOpacity=".13" strokeWidth=".8">
+          <path d="M0 155 H310 V120 H520" />
+          <path d="M0 280 H260 V238 H470" />
+          <path d="M0 405 H345 V370 H540" />
+          <path d="M0 535 H300 V500 H520" />
+          <path d="M0 685 H390 V735 H575" />
+          <path d="M160 155 V85 H330" />
+          <path d="M260 280 V210 H410" />
+          <path d="M345 405 V330 H520" />
+        </g>
+
+        <g className="ref-right-circuit" fill="none" stroke="url(#refCircuit)" strokeLinecap="square" strokeLinejoin="round" strokeWidth="1">
+          <path d="M760 390 H870 V330 H970 V270 H1080 V125" />
+          <path d="M970 270 H1135 V190 H1240 V95" />
+          <path d="M1080 125 H1180 V55" />
+          <path d="M1135 190 H1340 V155" />
+          <path d="M760 465 H880 V510 H1010 V590 H1120 V690" />
+          <path d="M1010 590 H1190 V640 H1370" />
+          <path d="M1120 690 H1260 V790 H1440" />
+          <path d="M880 510 H760 V620 H680" />
+          <path d="M760 620 H650 V740 H540" />
+          <path d="M1010 590 V720 H920 V825" />
+          <path d="M1190 640 V820" />
+          <path d="M1260 790 V900" />
+        </g>
+
+        <g className="ref-poly-network" fill="none" stroke="url(#refLine)" strokeWidth=".9">
+          <path d="M760 60 L840 0 L930 95 L840 195 Z" />
+          <path d="M840 195 L930 95 L1040 150 L1120 70 L1240 20" />
+          <path d="M930 95 L1040 150 L1140 250 L1280 180 L1380 245" />
+          <path d="M1040 150 L1120 70 L1240 20 L1320 120" />
+          <path d="M1120 70 L1180 150 L1240 20" />
+          <path d="M1140 250 L1240 300 L1380 245 L1440 330" />
+          <path d="M840 195 L760 300 L900 380 L1040 330 L1140 250" />
+          <path d="M760 300 L650 240" />
+          <path d="M900 380 L820 470 L930 540 L1040 460 L1140 500" />
+        </g>
+
+        <g className="ref-network-nodes" fill="#75baff" filter="url(#refGlow)">
+          <circle cx="840" cy="195" r="2.8" /><circle cx="930" cy="95" r="3.2" />
+          <circle cx="1040" cy="150" r="2.5" /><circle cx="1120" cy="70" r="3.2" />
+          <circle cx="1240" cy="20" r="2.7" /><circle cx="1140" cy="250" r="3.2" />
+          <circle cx="1280" cy="180" r="2.6" /><circle cx="1380" cy="245" r="3" />
+          <circle cx="760" cy="300" r="2.7" /><circle cx="900" cy="380" r="3.1" />
+          <circle cx="1040" cy="330" r="2.5" /><circle cx="820" cy="470" r="2.8" />
+          <circle cx="930" cy="540" r="3" /><circle cx="1040" cy="460" r="2.7" />
+          <circle cx="1140" cy="500" r="3.2" /><circle cx="1190" cy="640" r="2.5" />
+          <circle cx="1260" cy="790" r="2.7" />
+        </g>
+
+        <g className="ref-flow-particles" fill="#67e8f9" filter="url(#refGlow)">
+          <circle r="2.1" opacity=".9">
+            <animateMotion dur="7.5s" repeatCount="indefinite" path="M760 390 H870 V330 H970 V270 H1080 V125" />
+            <animate attributeName="opacity" values=".15;.95;.15" dur="7.5s" repeatCount="indefinite" />
+          </circle>
+          <circle r="1.8" opacity=".75">
+            <animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M760 465 H880 V510 H1010 V590 H1120 V690" />
+            <animate attributeName="opacity" values=".1;.8;.1" dur="9s" repeatCount="indefinite" />
+          </circle>
+          <circle r="1.9" opacity=".7">
+            <animateMotion dur="11s" begin="-5s" repeatCount="indefinite" path="M840 195 L930 95 L1040 150 L1140 250 L1280 180 L1380 245" />
+            <animate attributeName="opacity" values=".08;.75;.08" dur="11s" repeatCount="indefinite" />
+          </circle>
+          <circle r="1.7" opacity=".65">
+            <animateMotion dur="8.5s" begin="-2s" repeatCount="indefinite" path="M900 380 L820 470 L930 540 L1040 460 L1140 500" />
+            <animate attributeName="opacity" values=".08;.7;.08" dur="8.5s" repeatCount="indefinite" />
+          </circle>
+          <circle r="2" opacity=".72">
+            <animateMotion dur="10s" begin="-6s" repeatCount="indefinite" path="M1135 190 H1340 V155" />
+            <animate attributeName="opacity" values=".1;.85;.1" dur="10s" repeatCount="indefinite" />
+          </circle>
+        </g>
+      </svg>
 
       <div className="relative z-10 container w-[90%] sm:w-[95%] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">

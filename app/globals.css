@@ -4,6 +4,124 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .hero-reference-bg {
+    background:
+      radial-gradient(circle at 78% 45%, rgba(38, 93, 174, .26) 0, rgba(21, 52, 102, .13) 22%, transparent 43%),
+      radial-gradient(circle at 60% 18%, rgba(37, 99, 235, .10) 0, transparent 28%),
+      linear-gradient(112deg, #0a1730 0%, #0b1a36 48%, #09142a 100%);
+  }
+
+  .hero-reference-grid {
+    opacity: .72;
+    background:
+      linear-gradient(rgba(91, 154, 236, .028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91, 154, 236, .026) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2, 8, 23, .18), transparent 44%, rgba(2, 8, 23, .12));
+    background-size: 42px 42px, 42px 42px, 100% 100%;
+    transform: translate(var(--hero-mx, 0px), var(--hero-my, 0px));
+    transition: transform 900ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .hero-reference-dust {
+    opacity: .32;
+    background-image:
+      radial-gradient(circle at 60% 18%, rgba(125, 211, 252, .55) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 72% 62%, rgba(96, 165, 250, .48) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 88% 36%, rgba(103, 232, 249, .42) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 54% 76%, rgba(147, 197, 253, .32) 0 1px, transparent 1.8px);
+    background-size: 260px 220px, 330px 280px, 300px 250px, 390px 320px;
+    animation: ref-dust-drift 28s ease-in-out infinite alternate;
+    transform: translate(var(--hero-mx, 0px), var(--hero-my, 0px));
+    transition: transform 1100ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .hero-reference-particles {
+    transition: transform 1200ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .hero-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 9999px;
+    background: #67e8f9;
+    box-shadow: 0 0 8px rgba(103, 232, 249, .9);
+    opacity: 0;
+  }
+  .hero-particle-1 { left: 57%; top: 22%; animation: hero-particle-float 13s -2s linear infinite; }
+  .hero-particle-2 { left: 64%; top: 71%; animation: hero-particle-float 17s -8s linear infinite; }
+  .hero-particle-3 { left: 73%; top: 31%; animation: hero-particle-float 15s -5s linear infinite; }
+  .hero-particle-4 { left: 82%; top: 58%; animation: hero-particle-float 19s -11s linear infinite; }
+  .hero-particle-5 { left: 91%; top: 23%; animation: hero-particle-float 14s -7s linear infinite; }
+  .hero-particle-6 { left: 53%; top: 64%; animation: hero-particle-float 20s -13s linear infinite; }
+  .hero-particle-7 { left: 68%; top: 84%; animation: hero-particle-float 16s -4s linear infinite; }
+  .hero-particle-8 { left: 87%; top: 78%; animation: hero-particle-float 18s -9s linear infinite; }
+  .hero-particle-9 { left: 96%; top: 48%; animation: hero-particle-float 15s -6s linear infinite; }
+  .hero-particle-10 { left: 61%; top: 42%; animation: hero-particle-float 21s -15s linear infinite; }
+
+  .hero-reference-network {
+    opacity: .72;
+    transform: translate(var(--hero-mx, 0px), var(--hero-my, 0px)) scale(1.01);
+    transform-origin: 72% 48%;
+    transition: transform 1400ms cubic-bezier(.2,.7,.2,1);
+  }
+  .ref-right-circuit path {
+    stroke-dasharray: 7 12;
+    animation: ref-circuit-flow 18s linear infinite;
+  }
+  .ref-right-circuit path:nth-child(3n) {
+    animation-duration: 23s;
+    animation-direction: reverse;
+  }
+  .ref-poly-network { animation: ref-mesh-drift 20s ease-in-out infinite alternate; transform-origin: 73% 34%; }
+  .ref-network-nodes circle {
+    opacity: .58;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ref-node-pulse 5s ease-in-out infinite alternate;
+  }
+  .ref-network-nodes circle:nth-child(3n) { animation-delay: -1.7s; }
+  .ref-network-nodes circle:nth-child(4n) { animation-delay: -3.2s; }
+}
+
+@keyframes ref-dust-drift {
+  0% { background-position: 0 0, 15px 8px, -8px 20px, 25px -10px; }
+  100% { background-position: 24px -18px, -16px 25px, 18px -14px, -20px 24px; }
+}
+@keyframes hero-particle-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(.7);
+  }
+  18% { opacity: .72; }
+  55% {
+    opacity: .38;
+    transform: translate3d(18px, -34px, 0) scale(1);
+  }
+  82% { opacity: .64; }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, -72px, 0) scale(.55);
+  }
+}
+@keyframes ref-circuit-flow { to { stroke-dashoffset: -76; } }
+@keyframes ref-mesh-drift {
+  0% { opacity: .64; transform: translate(-3px, 2px) scale(1); }
+  100% { opacity: .88; transform: translate(7px, -4px) scale(1.008); }
+}
+@keyframes ref-node-pulse {
+  0% { opacity: .38; transform: scale(.82); }
+  100% { opacity: .82; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reference-dust,
+  .ref-right-circuit path,
+  .ref-poly-network,
+  .ref-network-nodes circle { animation: none; }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
