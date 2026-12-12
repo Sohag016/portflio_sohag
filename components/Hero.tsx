@@ -13,6 +13,8 @@ export default function Hero() {
     smoothScrollTo(href, 75, 650);
   };
 
+  const badges = personalInfo.heroBadges ?? [];
+
   return (
     <section
       id="home"
@@ -156,55 +158,126 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-5 relative flex justify-center items-center mt-6 lg:mt-0"
+            className="lg:col-span-5 relative flex flex-col items-center justify-center mt-6 lg:mt-0"
           >
-            {/* Outer Glow */}
-            <div className="absolute w-[300px] sm:w-[420px] h-[300px] sm:h-[420px] bg-blue-500/20 rounded-full blur-[60px] z-0 pointer-events-none" />
+            <div className="relative flex justify-center items-center w-full py-6 sm:py-8">
+              {/* Outer Glow */}
+              <div className="absolute w-[300px] sm:w-[420px] h-[300px] sm:h-[420px] bg-blue-500/20 rounded-full blur-[60px] z-0 pointer-events-none" />
 
-            {/* Profile Frame */}
-            <div className="relative z-10 w-[280px] sm:w-[380px] h-[280px] sm:h-[380px] rounded-full overflow-hidden border-8 border-white/10 shadow-2xl shadow-black/60">
-              <Image
-                src="/assets/images/hero.png"
-                alt="Sohag Hossain"
-                fill
-                priority
-                className="object-cover object-top hover:scale-105 transition-transform duration-500"
-                unoptimized
-              />
+              {/* Profile Frame */}
+              <div className="relative z-10 w-[260px] sm:w-[360px] h-[260px] sm:h-[360px] rounded-full overflow-hidden border-8 border-white/10 shadow-2xl shadow-black/60">
+                <Image
+                  src="/assets/images/hero.png"
+                  alt="Sohag Hossain"
+                  fill
+                  priority
+                  className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                  unoptimized
+                />
+              </div>
+
+              {/* Badge 1: Top-Right (Aspire Leaders) */}
+              {badges[1] && (
+                <motion.div
+                  initial={{ y: -20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.55, duration: 0.6 }}
+                  className="hidden sm:block absolute -top-2 right-0 xl:-right-2 bg-slate-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-xl z-20 max-w-[215px]"
+                >
+                  <p
+                    className="text-[10px] font-bold uppercase tracking-wider"
+                    style={{ color: badges[1].color || "#a855f7" }}
+                  >
+                    {badges[1].title}
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-white">
+                    {badges[1].subtitle}
+                  </p>
+                  {badges[1].extra && (
+                    <p className="text-[10px] text-slate-400 font-normal leading-tight mt-0.5">
+                      {badges[1].extra}
+                    </p>
+                  )}
+                </motion.div>
+              )}
+
+              {/* Badge 2: Bottom-Left (NASA Space Apps Challenge) */}
+              {badges[0] && (
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.7, duration: 0.6 }}
+                  className="hidden sm:block absolute -bottom-2 left-0 xl:-left-2 bg-slate-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-xl z-20 max-w-[220px]"
+                >
+                  <p
+                    className="text-[10px] font-bold uppercase tracking-wider"
+                    style={{ color: badges[0].color || "#60a5fa" }}
+                  >
+                    {badges[0].title}
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-white">
+                    {badges[0].subtitle}
+                  </p>
+                  {badges[0].extra && (
+                    <p className="text-[10px] text-slate-400 font-normal leading-tight mt-0.5">
+                      {badges[0].extra}
+                    </p>
+                  )}
+                </motion.div>
+              )}
+
+              {/* Badge 3: Bottom-Right (SOLVIO AI Hackathon) */}
+              {badges[2] && (
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.85, duration: 0.6 }}
+                  className="hidden sm:block absolute bottom-4 right-0 xl:-right-2 bg-slate-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-xl z-20 max-w-[225px]"
+                >
+                  <p
+                    className="text-[10px] font-bold uppercase tracking-wider"
+                    style={{ color: badges[2].color || "#a78bfa" }}
+                  >
+                    {badges[2].title}
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-white">
+                    {badges[2].subtitle}
+                  </p>
+                  {badges[2].extra && (
+                    <p className="text-[10px] text-slate-400 font-normal leading-tight mt-0.5">
+                      {badges[2].extra}
+                    </p>
+                  )}
+                </motion.div>
+              )}
             </div>
 
-            {/* NASA Badge Card */}
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="absolute -bottom-4 left-0 sm:left-[5%] bg-slate-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-xl z-20"
-            >
-              <p className="text-[10px] text-blue-400 font-bold uppercase tracking-wider">
-                NASA Space Apps
-              </p>
-              <p className="text-xs sm:text-sm font-bold text-white">
-                Global Participant
-              </p>
-            </motion.div>
-
-            {/* Aspire Leaders Badge Card */}
-            <motion.div
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -top-4 right-0 sm:right-[5%] bg-slate-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 shadow-xl z-20 max-w-[210px]"
-            >
-              <p className="text-[10px] text-purple-400 font-bold uppercase tracking-wider">
-                Aspire Leaders
-              </p>
-              <p className="text-xs sm:text-sm font-bold text-white">
-                ★ Global Leadership Fellow
-              </p>
-              <p className="text-[10px] text-slate-400 font-normal leading-tight mt-0.5">
-                mentored by Harvard faculty
-              </p>
-            </motion.div>
+            {/* Mobile View: Clean Stacked Badges Below Image */}
+            {badges.length > 0 && (
+              <div className="grid grid-cols-1 gap-2.5 w-full max-w-[340px] mt-2 sm:hidden z-20">
+                {badges.map((badge, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-slate-900/90 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-white/10 shadow-lg text-left"
+                  >
+                    <p
+                      className="text-[10px] font-bold uppercase tracking-wider"
+                      style={{ color: badge.color || "#60a5fa" }}
+                    >
+                      {badge.title}
+                    </p>
+                    <p className="text-xs font-bold text-white">
+                      {badge.subtitle}
+                    </p>
+                    {badge.extra && (
+                      <p className="text-[10px] text-slate-400 font-normal leading-tight mt-0.5">
+                        {badge.extra}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </motion.div>
         </div>
       </div>
