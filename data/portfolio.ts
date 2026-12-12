@@ -120,8 +120,9 @@ export const personalInfo: PersonalInfo = {
     "https://drive.google.com/file/d/1D2PeH4dfJcxaWRyMMJPNTwwQldTve3UH/view?usp=drive_link",
   heroBadges: [
     {
-      title: "NASA Space Apps",
-      subtitle: "Global Participant",
+      title: "NASA SPACE APPS CHALLENGE",
+      subtitle: "★ Galactic Problem-Solver",
+      extra: "global space & Earth solutions",
       color: "#60a5fa",
     },
     {
@@ -129,6 +130,12 @@ export const personalInfo: PersonalInfo = {
       subtitle: "★ Global Leadership Fellow",
       extra: "mentored by Harvard University faculty",
       color: "#a855f7",
+    },
+    {
+      title: "SOLVIO AI Hackathon",
+      subtitle: "★ Team Leader · Top 100",
+      extra: "Bangladesh's largest AI hackathon · ByteCivic",
+      color: "#a78bfa",
     },
   ],
   socials: [
