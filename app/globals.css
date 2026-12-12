@@ -4,6 +4,39 @@
 @tailwind components;
 @tailwind utilities;
 
+.education-academic-bg {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+}
+
+.education-blue-glow {
+  left: -8%;
+  top: 8%;
+  width: 38%;
+  height: 42%;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.06);
+  filter: blur(120px);
+}
+
+.education-cyan-glow {
+  right: -7%;
+  bottom: 4%;
+  width: 36%;
+  height: 38%;
+  border-radius: 9999px;
+  background: rgba(14, 165, 233, 0.05);
+  filter: blur(120px);
+}
+
+.education-dot-matrix {
+  opacity: 0.5;
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 82%);
+}
+
 @layer components {
   .hero-reference-bg {
     background:

@@ -19,10 +19,14 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="bg-[#F8FAFC] py-[50px] text-[#172B4D] overflow-x-hidden scroll-mt-24 lg:py-[72px]"
+      className="education-academic-bg relative isolate py-[50px] text-[#172B4D] overflow-hidden scroll-mt-24 lg:py-[72px]"
       style={{ fontFamily: "Inter, sans-serif" }}
     >
-      <div className="mx-auto w-[calc(100%-24px)] sm:w-[92%] lg:w-[78%] max-w-[1040px] overflow-x-hidden">
+      <div className="education-blue-glow absolute z-0 pointer-events-none" aria-hidden="true" />
+      <div className="education-cyan-glow absolute z-0 pointer-events-none" aria-hidden="true" />
+      <div className="education-dot-matrix absolute inset-0 z-0 pointer-events-none" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto w-[calc(100%-24px)] sm:w-[92%] lg:w-[78%] max-w-[1040px] overflow-x-hidden">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
